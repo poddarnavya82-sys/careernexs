@@ -125,7 +125,51 @@ function Assessment() {
         </div>
       )}
 
-      {step >= 1 && step <= pages && (
+      {step === 1 && (
+        <div className="glass-card mt-6 rounded-3xl p-6 sm:p-8">
+          <h1 className="text-2xl font-bold sm:text-3xl">What genuinely excites you?</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Pick everything that pulls you — this counts the most in your result.
+            <br />
+            <span className="text-xs">जो भी आपको सच में पसंद है, वो चुनें।</span>
+          </p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {INTERESTS.map((i) => {
+              const active = interests.includes(i.id);
+              return (
+                <button
+                  key={i.id}
+                  onClick={() => toggleInterest(i.id)}
+                  className={`rounded-2xl border p-4 text-left transition-colors ${
+                    active
+                      ? "border-primary bg-primary/15 text-foreground"
+                      : "border-border text-muted-foreground hover:border-primary/60 hover:text-foreground"
+                  }`}
+                >
+                  <span className="text-lg">{i.emoji}</span>
+                  <p className="mt-1 text-sm font-medium">{i.label}</p>
+                  <p className="text-xs text-muted-foreground">{i.hindi}</p>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-7 flex justify-between">
+            <Button variant="secondary" className="rounded-full" onClick={() => setStep(0)}>
+              <ArrowLeft className="mr-1 size-4" /> Back
+            </Button>
+            <Button
+              className="rounded-full"
+              disabled={interests.length === 0}
+              onClick={() => setStep(2)}
+            >
+              Continue <ArrowRight className="ml-1 size-4" />
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {step >= 2 && step <= pages + 1 && (
+
         <div className="mt-6 grid gap-4">
           {pageQuestions.map((q) => (
             <div key={q.id} className="glass-card rounded-2xl p-5">
