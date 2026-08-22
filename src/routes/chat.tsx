@@ -152,6 +152,20 @@ function Chat() {
         {MODES.find((m) => m.key === mode)!.hint}
       </p>
 
+      <div className="mt-4 flex flex-wrap gap-2">
+        {SUGGESTIONS[mode].map((s) => (
+          <button
+            key={s}
+            onClick={() => void send(s)}
+            disabled={loading}
+            className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground disabled:opacity-50"
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+
+
       <div className="glass-card mt-5 flex min-h-[55vh] flex-col gap-4 rounded-3xl p-4 sm:p-6">
         {messages.map((m, i) => (
           <div
