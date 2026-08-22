@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { QUESTIONS, scoreAnswers, saveResult } from "@/lib/assessment";
+import { QUESTIONS, INTERESTS, scoreAnswers, saveResult } from "@/lib/assessment";
 
 export const Route = createFileRoute("/assessment")({
   head: () => ({
@@ -211,7 +211,7 @@ function Assessment() {
         </div>
       )}
 
-      {step === pages + 1 && (
+      {step === pages + 2 && (
         <div className="glass-card mt-6 rounded-3xl p-6 sm:p-8">
           <h1 className="text-2xl font-bold sm:text-3xl">Now, in your own words</h1>
           <p className="mt-2 text-sm text-muted-foreground">
