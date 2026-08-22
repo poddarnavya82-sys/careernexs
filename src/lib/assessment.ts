@@ -243,7 +243,21 @@ export const STREAM_ORDER: StreamKey[] = [
   "skilled",
 ];
 
+export interface AssessmentResult {
+  name: string;
+  grade: string;
+  dream: string;
+  loves: string;
+  struggles: string;
+  interests?: string[];
+  scores: Record<StreamKey, number>;
+  top: StreamKey;
+  second: StreamKey;
+  createdAt: string;
+}
+
 export interface InterestOption {
+
   id: string;
   label: string;
   hindi: string;
