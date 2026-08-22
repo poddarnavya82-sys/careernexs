@@ -64,7 +64,7 @@ function Chat() {
   const call = useServerFn(sendChat);
   const [mode, setMode] = useState<Mode>("mentor");
   const [messages, setMessages] = useState<Msg[]>([
-    { role: "assistant", content: MODES[0].opener },
+    { role: "assistant", content: MODES[0]!.opener },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
