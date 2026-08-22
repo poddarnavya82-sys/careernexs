@@ -53,6 +53,25 @@ const MODES: { key: Mode; label: string; hint: string; opener: string }[] = [
   },
 ];
 
+const SUGGESTIONS: Record<Mode, string[]> = {
+  mentor: [
+    "I love business — which stream should I take after Class 10?",
+    "How do I become an entrepreneur while studying?",
+    "Is Commerce with Maths better than PCM for me?",
+    "Which exams should I prepare for this year?",
+  ],
+  listen: [
+    "My parents compare me with others",
+    "I am scared of failing my exams",
+    "I feel lost about my future",
+  ],
+  agent: [
+    "Build me a 6-month plan to start a small business",
+    "Make a weekly timetable for CA Foundation",
+    "Plan my Class 11 studies with 3 hours a day",
+  ],
+};
+
 interface Msg {
   role: "user" | "assistant";
   content: string;
