@@ -42,8 +42,9 @@ const pages = Math.ceil(QUESTIONS.length / PER_PAGE);
 
 function Assessment() {
   const navigate = useNavigate();
-  const [step, setStep] = useState(0); // 0 = intro, 1..pages = questions, pages+1 = words
+  const [step, setStep] = useState(0); // 0 intro, 1 interests, 2..pages+1 questions, pages+2 words
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [interests, setInterests] = useState<string[]>([]);
   const [profile, setProfile] = useState({
     name: "",
     grade: "Class 10",
@@ -52,14 +53,22 @@ function Assessment() {
     struggles: "",
   });
 
-  const total = pages + 2;
+  const total = pages + 3;
   const progress = Math.round((step / (total - 1)) * 100);
 
+  const toggleInterest = (id: string) =>
+    setInterests((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
+
   const finish = () => {
-    const { scores, top, second } = scoreAnswers(answers);
+    const { scores, top, second } = scoreAnswers(
+      answers,
+      interests,
+      `${profile.dream} ${profile.loves}`,
+    );
     saveResult({
       ...profile,
       name: profile.name.trim() || "Student",
+      interests,
       scores,
       top,
       second,
@@ -69,10 +78,11 @@ function Assessment() {
   };
 
   const pageQuestions =
-    step >= 1 && step <= pages
-      ? QUESTIONS.slice((step - 1) * PER_PAGE, step * PER_PAGE)
+    step >= 2 && step <= pages + 1
+      ? QUESTIONS.slice((step - 2) * PER_PAGE, (step - 1) * PER_PAGE)
       : [];
   const pageComplete = pageQuestions.every((q) => answers[q.id] !== undefined);
+
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
