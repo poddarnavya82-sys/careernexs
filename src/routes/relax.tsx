@@ -39,7 +39,7 @@ const PHASES = [
 function Breathing() {
   const [running, setRunning] = useState(false);
   const [phase, setPhase] = useState(0);
-  const [left, setLeft] = useState(PHASES[0].secs);
+  const [left, setLeft] = useState(PHASES[0]!.secs);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -49,10 +49,10 @@ function Breathing() {
         if (l > 1) return l - 1;
         setPhase((p) => {
           const next = (p + 1) % PHASES.length;
-          setLeft(PHASES[next].secs);
+          setLeft(PHASES[next]!.secs);
           return next;
         });
-        return PHASES[(phase + 1) % PHASES.length].secs;
+        return PHASES[(phase + 1) % PHASES.length]!.secs;
       });
     }, 1000);
     return () => {
@@ -60,7 +60,7 @@ function Breathing() {
     };
   }, [running, phase]);
 
-  const p = PHASES[phase];
+  const p = PHASES[phase]!;
 
   return (
     <div className="glass-card grid place-items-center gap-6 rounded-3xl p-8 text-center">
@@ -79,7 +79,7 @@ function Breathing() {
         onClick={() => {
           setRunning((r) => !r);
           setPhase(0);
-          setLeft(PHASES[0].secs);
+          setLeft(PHASES[0]!.secs);
         }}
       >
         {running ? "Stop" : "Start breathing"}

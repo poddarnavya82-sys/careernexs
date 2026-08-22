@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssessmentRouteImport } from './routes/assessment'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ParentsRouteImport } from './routes/parents'
+import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ResultsRouteImport } from './routes/results'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -23,6 +26,21 @@ const IndexRoute = IndexRouteImport.update({
 const AssessmentRoute = AssessmentRouteImport.update({
   id: '/assessment',
   path: '/assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentsRoute = ParentsRouteImport.update({
+  id: '/parents',
+  path: '/parents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelaxRoute = RelaxRouteImport.update({
+  id: '/relax',
+  path: '/relax',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesRoute = ResourcesRouteImport.update({
@@ -44,6 +62,9 @@ const RoadmapRoute = RoadmapRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
+  '/chat': typeof ChatRoute
+  '/parents': typeof ParentsRoute
+  '/relax': typeof RelaxRoute
   '/resources': typeof ResourcesRoute
   '/results': typeof ResultsRoute
   '/roadmap': typeof RoadmapRoute
@@ -51,6 +72,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
+  '/chat': typeof ChatRoute
+  '/parents': typeof ParentsRoute
+  '/relax': typeof RelaxRoute
   '/resources': typeof ResourcesRoute
   '/results': typeof ResultsRoute
   '/roadmap': typeof RoadmapRoute
@@ -59,21 +83,52 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
+  '/chat': typeof ChatRoute
+  '/parents': typeof ParentsRoute
+  '/relax': typeof RelaxRoute
   '/resources': typeof ResourcesRoute
   '/results': typeof ResultsRoute
   '/roadmap': typeof RoadmapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/assessment' | '/resources' | '/results' | '/roadmap'
+  fullPaths:
+    | '/'
+    | '/assessment'
+    | '/chat'
+    | '/parents'
+    | '/relax'
+    | '/resources'
+    | '/results'
+    | '/roadmap'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/assessment' | '/resources' | '/results' | '/roadmap'
-  id: '__root__' | '/' | '/assessment' | '/resources' | '/results' | '/roadmap'
+  to:
+    | '/'
+    | '/assessment'
+    | '/chat'
+    | '/parents'
+    | '/relax'
+    | '/resources'
+    | '/results'
+    | '/roadmap'
+  id:
+    | '__root__'
+    | '/'
+    | '/assessment'
+    | '/chat'
+    | '/parents'
+    | '/relax'
+    | '/resources'
+    | '/results'
+    | '/roadmap'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssessmentRoute: typeof AssessmentRoute
+  ChatRoute: typeof ChatRoute
+  ParentsRoute: typeof ParentsRoute
+  RelaxRoute: typeof RelaxRoute
   ResourcesRoute: typeof ResourcesRoute
   ResultsRoute: typeof ResultsRoute
   RoadmapRoute: typeof RoadmapRoute
@@ -93,6 +148,27 @@ declare module '@tanstack/react-router' {
       path: '/assessment'
       fullPath: '/assessment'
       preLoaderRoute: typeof AssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parents': {
+      id: '/parents'
+      path: '/parents'
+      fullPath: '/parents'
+      preLoaderRoute: typeof ParentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relax': {
+      id: '/relax'
+      path: '/relax'
+      fullPath: '/relax'
+      preLoaderRoute: typeof RelaxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -122,6 +198,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AssessmentRoute: AssessmentRoute,
+  ChatRoute: ChatRoute,
+  ParentsRoute: ParentsRoute,
+  RelaxRoute: RelaxRoute,
   ResourcesRoute: ResourcesRoute,
   ResultsRoute: ResultsRoute,
   RoadmapRoute: RoadmapRoute,

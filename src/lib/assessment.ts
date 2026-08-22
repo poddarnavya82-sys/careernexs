@@ -272,7 +272,7 @@ export function scoreAnswers(answers: Record<string, number>) {
     scores[s] = Math.round(((totals[s] - counts[s]) / (counts[s] * 4)) * 100);
   });
   const ranked = [...STREAM_ORDER].sort((a, b) => scores[b] - scores[a]);
-  return { scores, top: ranked[0], second: ranked[1] };
+  return { scores, top: ranked[0]!, second: ranked[1]! };
 }
 
 const STORAGE_KEY = "careernexa.result";

@@ -26,7 +26,7 @@ export const Route = createFileRoute("/chat")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Chat;
+  component: Chat,
 });
 
 type Mode = "mentor" | "listen" | "agent";
@@ -64,7 +64,7 @@ function Chat() {
   const call = useServerFn(sendChat);
   const [mode, setMode] = useState<Mode>("mentor");
   const [messages, setMessages] = useState<Msg[]>([
-    { role: "assistant", content: MODES[0].opener },
+    { role: "assistant", content: MODES[0]!.opener },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
