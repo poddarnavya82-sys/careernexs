@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import ReactMarkdown from "react-markdown";
 import { Send, Lock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { sendChat } from "@/lib/chat.functions";
 import { STREAMS, loadResult } from "@/lib/assessment";
 
 export const Route = createFileRoute("/chat")({
@@ -55,13 +53,31 @@ const MODES: { key: Mode; label: string; hint: string; opener: string }[] = [
   },
 ];
 
+const SUGGESTIONS: Record<Mode, string[]> = {
+  mentor: [
+    "I love business — which stream should I take after Class 10?",
+    "How do I become an entrepreneur while studying?",
+    "Is Commerce with Maths better than PCM for me?",
+    "Which exams should I prepare for this year?",
+  ],
+  listen: [
+    "My parents compare me with others",
+    "I am scared of failing my exams",
+    "I feel lost about my future",
+  ],
+  agent: [
+    "Build me a 6-month plan to start a small business",
+    "Make a weekly timetable for CA Foundation",
+    "Plan my Class 11 studies with 3 hours a day",
+  ],
+};
+
 interface Msg {
   role: "user" | "assistant";
   content: string;
 }
 
 function Chat() {
-  const call = useServerFn(sendChat);
   const [mode, setMode] = useState<Mode>("mentor");
   const [messages, setMessages] = useState<Msg[]>([
     { role: "assistant", content: MODES[0]!.opener },
@@ -91,8 +107,8 @@ function Chat() {
     setMessages([{ role: "assistant", content: MODES.find((x) => x.key === m)!.opener }]);
   };
 
-  const send = async () => {
-    const text = input.trim();
+  const send = async (preset?: string) => {
+    const text = (preset ?? input).trim();
     if (!text || loading) return;
     const next: Msg[] = [...messages, { role: "user", content: text }];
     setMessages(next);
@@ -100,13 +116,27 @@ function Chat() {
     setLoading(true);
     setError(null);
     try {
-      const res = await call({
-        data: { messages: next.filter((m) => m.content), mode, profile },
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: next.filter((m) => m.content), mode, profile }),
       });
-      if ("error" in res && res.error) {
-        setError(res.error);
-      } else if ("reply" in res) {
-        setMessages([...next, { role: "assistant", content: res.reply || "…" }]);
+      if (!res.ok || !res.body) {
+        setError((await res.text()) || "Could not reach Nexa. Please try again.");
+        return;
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let acc = "";
+      setMessages([...next, { role: "assistant", content: "" }]);
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        acc += decoder.decode(value, { stream: true });
+        setMessages([...next, { role: "assistant", content: acc }]);
+      }
+      if (!acc.trim()) {
+        setMessages([...next, { role: "assistant", content: "I'm here — could you say that once more?" }]);
       }
     } catch {
       setError("Could not reach Nexa. Please check your connection and try again.");
@@ -140,6 +170,20 @@ function Chat() {
       <p className="mt-2 text-xs text-muted-foreground">
         {MODES.find((m) => m.key === mode)!.hint}
       </p>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {SUGGESTIONS[mode].map((s) => (
+          <button
+            key={s}
+            onClick={() => void send(s)}
+            disabled={loading}
+            className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground disabled:opacity-50"
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+
 
       <div className="glass-card mt-5 flex min-h-[55vh] flex-col gap-4 rounded-3xl p-4 sm:p-6">
         {messages.map((m, i) => (

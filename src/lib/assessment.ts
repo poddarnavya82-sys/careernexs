@@ -249,13 +249,54 @@ export interface AssessmentResult {
   dream: string;
   loves: string;
   struggles: string;
+  interests?: string[];
   scores: Record<StreamKey, number>;
   top: StreamKey;
   second: StreamKey;
   createdAt: string;
 }
 
-export function scoreAnswers(answers: Record<string, number>) {
+export interface InterestOption {
+
+  id: string;
+  label: string;
+  hindi: string;
+  emoji: string;
+  stream: StreamKey;
+}
+
+/** Direct passion picker — what the student says they love counts more than a scale question. */
+export const INTERESTS: InterestOption[] = [
+  { id: "i-business", label: "Business, startups & money", hindi: "बिज़नेस, स्टार्टअप और पैसा", emoji: "📈", stream: "commerce" },
+  { id: "i-marketing", label: "Selling, marketing & brands", hindi: "बिक्री, मार्केटिंग और ब्रांड", emoji: "🛍️", stream: "commerce" },
+  { id: "i-finance", label: "Accounts, shares & finance", hindi: "अकाउंट्स, शेयर और फाइनेंस", emoji: "💹", stream: "commerce" },
+  { id: "i-tech", label: "Coding, AI & gadgets", hindi: "कोडिंग, एआई और गैजेट्स", emoji: "💻", stream: "science" },
+  { id: "i-engineering", label: "Machines, space & engineering", hindi: "मशीनें, अंतरिक्ष और इंजीनियरिंग", emoji: "🛰️", stream: "science" },
+  { id: "i-health", label: "Doctor, health & the human body", hindi: "डॉक्टर, स्वास्थ्य और शरीर", emoji: "🩺", stream: "medical" },
+  { id: "i-bio", label: "Biology, plants & animals", hindi: "जीव विज्ञान, पौधे और जानवर", emoji: "🌿", stream: "medical" },
+  { id: "i-design", label: "Design, art & fashion", hindi: "डिज़ाइन, कला और फैशन", emoji: "🎨", stream: "creative" },
+  { id: "i-media", label: "Films, music & content creation", hindi: "फ़िल्में, संगीत और कंटेंट", emoji: "🎬", stream: "creative" },
+  { id: "i-law", label: "Law, politics & civil services", hindi: "कानून, राजनीति और सिविल सेवा", emoji: "⚖️", stream: "humanities" },
+  { id: "i-people", label: "Psychology, teaching & helping people", hindi: "मनोविज्ञान, शिक्षण और मदद", emoji: "🫶", stream: "humanities" },
+  { id: "i-sports", label: "Sports, fitness & outdoors", hindi: "खेल, फिटनेस और बाहरी काम", emoji: "🏅", stream: "skilled" },
+  { id: "i-hands", label: "Cooking, repairing & hands-on work", hindi: "खाना बनाना, मरम्मत और हाथ का काम", emoji: "🔧", stream: "skilled" },
+  { id: "i-travel", label: "Pilot, defence & travel", hindi: "पायलट, रक्षा और यात्रा", emoji: "✈️", stream: "skilled" },
+];
+
+const KEYWORDS: Record<StreamKey, string[]> = {
+  commerce: ["business", "startup", "entrepreneur", "founder", "shop", "sell", "selling", "money", "finance", "market", "marketing", "trade", "trading", "shares", "stock", "ca ", "accounts", "economics", "bank", "व्यापार", "बिज़नेस", "पैसा", "दुकान"],
+  science: ["code", "coding", "program", "software", "computer", "app", "ai", "robot", "engineer", "physics", "maths", "math", "space", "tech", "गणित", "कंप्यूटर", "इंजीनियर"],
+  medical: ["doctor", "medical", "neet", "mbbs", "biology", "nurse", "hospital", "health", "surgeon", "डॉक्टर", "जीव"],
+  creative: ["design", "art", "draw", "paint", "music", "dance", "film", "video", "edit", "fashion", "photo", "write", "animation", "कला", "डिज़ाइन", "संगीत"],
+  humanities: ["law", "lawyer", "ias", "upsc", "civil service", "politics", "history", "psycholog", "teach", "journalis", "social", "कानून", "इतिहास", "शिक्षक"],
+  skilled: ["sport", "cricket", "football", "gym", "fitness", "pilot", "army", "navy", "defence", "chef", "cook", "repair", "mechanic", "travel", "खेल", "शेफ"],
+};
+
+export function scoreAnswers(
+  answers: Record<string, number>,
+  interests: string[] = [],
+  freeText = "",
+) {
   const totals = {} as Record<StreamKey, number>;
   const counts = {} as Record<StreamKey, number>;
   STREAM_ORDER.forEach((s) => {
@@ -267,13 +308,35 @@ export function scoreAnswers(answers: Record<string, number>) {
     totals[q.stream] += v;
     counts[q.stream] += 1;
   });
+
   const scores = {} as Record<StreamKey, number>;
   STREAM_ORDER.forEach((s) => {
-    scores[s] = Math.round(((totals[s] - counts[s]) / (counts[s] * 4)) * 100);
+    scores[s] = Math.round(((totals[s]! - counts[s]!) / (counts[s]! * 4)) * 100);
   });
-  const ranked = [...STREAM_ORDER].sort((a, b) => scores[b] - scores[a]);
+
+  // A stream the student explicitly chose as a passion outweighs a scale answer.
+  interests.forEach((id) => {
+    const opt = INTERESTS.find((i) => i.id === id);
+    if (opt) scores[opt.stream] += 16;
+  });
+
+  // Words in their own dream / loves answers add a smaller nudge.
+  const text = freeText.toLowerCase();
+  if (text.trim()) {
+    STREAM_ORDER.forEach((s) => {
+      const hits = KEYWORDS[s].filter((k) => text.includes(k)).length;
+      if (hits) scores[s] += Math.min(12, hits * 6);
+    });
+  }
+
+  STREAM_ORDER.forEach((s) => {
+    scores[s] = Math.max(0, Math.min(100, scores[s]!));
+  });
+
+  const ranked = [...STREAM_ORDER].sort((a, b) => scores[b]! - scores[a]!);
   return { scores, top: ranked[0]!, second: ranked[1]! };
 }
+
 
 const STORAGE_KEY = "careernexa.result";
 
