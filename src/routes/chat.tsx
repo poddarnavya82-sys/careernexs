@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import ReactMarkdown from "react-markdown";
 import { Send, Lock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { sendChat } from "@/lib/chat.functions";
 import { STREAMS, loadResult } from "@/lib/assessment";
 
 export const Route = createFileRoute("/chat")({
@@ -61,7 +59,6 @@ interface Msg {
 }
 
 function Chat() {
-  const call = useServerFn(sendChat);
   const [mode, setMode] = useState<Mode>("mentor");
   const [messages, setMessages] = useState<Msg[]>([
     { role: "assistant", content: MODES[0]!.opener },
@@ -91,8 +88,8 @@ function Chat() {
     setMessages([{ role: "assistant", content: MODES.find((x) => x.key === m)!.opener }]);
   };
 
-  const send = async () => {
-    const text = input.trim();
+  const send = async (preset?: string) => {
+    const text = (preset ?? input).trim();
     if (!text || loading) return;
     const next: Msg[] = [...messages, { role: "user", content: text }];
     setMessages(next);
@@ -100,13 +97,27 @@ function Chat() {
     setLoading(true);
     setError(null);
     try {
-      const res = await call({
-        data: { messages: next.filter((m) => m.content), mode, profile },
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: next.filter((m) => m.content), mode, profile }),
       });
-      if ("error" in res && res.error) {
-        setError(res.error);
-      } else if ("reply" in res) {
-        setMessages([...next, { role: "assistant", content: res.reply || "…" }]);
+      if (!res.ok || !res.body) {
+        setError((await res.text()) || "Could not reach Nexa. Please try again.");
+        return;
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let acc = "";
+      setMessages([...next, { role: "assistant", content: "" }]);
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        acc += decoder.decode(value, { stream: true });
+        setMessages([...next, { role: "assistant", content: acc }]);
+      }
+      if (!acc.trim()) {
+        setMessages([...next, { role: "assistant", content: "I'm here — could you say that once more?" }]);
       }
     } catch {
       setError("Could not reach Nexa. Please check your connection and try again.");
