@@ -18,6 +18,7 @@ import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ResultsRouteImport } from './routes/results'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiPingtestRouteImport } from './routes/api/pingtest'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPingtestRoute = ApiPingtestRouteImport.update({
+  id: '/api/pingtest',
+  path: '/api/pingtest',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/results': typeof ResultsRoute
   '/roadmap': typeof RoadmapRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/pingtest': typeof ApiPingtestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/results': typeof ResultsRoute
   '/roadmap': typeof RoadmapRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/pingtest': typeof ApiPingtestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/results': typeof ResultsRoute
   '/roadmap': typeof RoadmapRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/pingtest': typeof ApiPingtestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/results'
     | '/roadmap'
     | '/api/chat'
+    | '/api/pingtest'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/results'
     | '/roadmap'
     | '/api/chat'
+    | '/api/pingtest'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/results'
     | '/roadmap'
     | '/api/chat'
+    | '/api/pingtest'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   ResultsRoute: typeof ResultsRoute
   RoadmapRoute: typeof RoadmapRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiPingtestRoute: typeof ApiPingtestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/pingtest': {
+      id: '/api/pingtest'
+      path: '/api/pingtest'
+      fullPath: '/api/pingtest'
+      preLoaderRoute: typeof ApiPingtestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResultsRoute: ResultsRoute,
   RoadmapRoute: RoadmapRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiPingtestRoute: ApiPingtestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
