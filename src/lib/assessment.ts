@@ -339,10 +339,13 @@ export function scoreAnswers(
 
 
 const STORAGE_KEY = "careernexa.result";
+const HISTORY_KEY = "careernexa.history";
 
 export function saveResult(result: AssessmentResult) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+    const history = loadHistory();
+    localStorage.setItem(HISTORY_KEY, JSON.stringify([result, ...history].slice(0, 20)));
   } catch {
     /* ignore */
   }
@@ -354,5 +357,33 @@ export function loadResult(): AssessmentResult | null {
     return raw ? (JSON.parse(raw) as AssessmentResult) : null;
   } catch {
     return null;
+  }
+}
+
+/** Every assessment the student has ever taken, newest first. */
+export function loadHistory(): AssessmentResult[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    const list = raw ? (JSON.parse(raw) as AssessmentResult[]) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export function makeActive(result: AssessmentResult) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function deleteFromHistory(createdAt: string) {
+  try {
+    const list = loadHistory().filter((r) => r.createdAt !== createdAt);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+  } catch {
+    /* ignore */
   }
 }
