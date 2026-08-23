@@ -35,6 +35,8 @@ export const Route = createFileRoute("/api/chat")({
             ? `\n\nStudent profile from their CareerNexa assessment:\n${body.profile}`
             : "");
 
+        console.log("[api/chat] request", { mode, count: messages.length });
+
         const upstream = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
           method: "POST",
           headers: {
