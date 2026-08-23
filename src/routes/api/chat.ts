@@ -62,7 +62,6 @@ export const Route = createFileRoute("/api/chat")({
               })),
             ],
           }),
-          signal: request.signal,
         });
 
         console.log("[api/chat] upstream", upstream.status, !!upstream.body);
