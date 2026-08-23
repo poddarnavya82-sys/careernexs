@@ -35,8 +35,6 @@ export const Route = createFileRoute("/api/chat")({
             ? `\n\nStudent profile from their CareerNexa assessment:\n${body.profile}`
             : "");
 
-        console.log("[api/chat] request", { mode, count: messages.length });
-
         const upstream = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
           method: "POST",
           headers: {
@@ -48,7 +46,6 @@ export const Route = createFileRoute("/api/chat")({
             model: "openai/gpt-5.6-sol",
             stream: true,
             store: false,
-            reasoning: { effort: "low", summary: "auto" },
             input: [
               { role: "system", content: [{ type: "input_text", text: system }] },
               ...messages.map((m) => ({
@@ -64,7 +61,6 @@ export const Route = createFileRoute("/api/chat")({
           }),
         });
 
-        console.log("[api/chat] upstream", upstream.status, !!upstream.body);
         if (!upstream.ok || !upstream.body) {
           const text = await upstream.text().catch(() => "");
           let message = "Something went wrong while reaching Nexa.";
