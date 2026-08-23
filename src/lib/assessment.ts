@@ -314,10 +314,16 @@ export function scoreAnswers(
     scores[s] = Math.round(((totals[s]! - counts[s]!) / (counts[s]! * 4)) * 100);
   });
 
+  // Which streams did the student actually point at? (passion cards + their own words)
+  const matched = {} as Record<StreamKey, number>;
+  STREAM_ORDER.forEach((s) => {
+    matched[s] = 0;
+  });
+
   // A stream the student explicitly chose as a passion outweighs a scale answer.
   interests.forEach((id) => {
     const opt = INTERESTS.find((i) => i.id === id);
-    if (opt) scores[opt.stream] += 16;
+    if (opt) matched[opt.stream] += 20;
   });
 
   // Words in their own dream / loves answers add a smaller nudge.
@@ -325,11 +331,20 @@ export function scoreAnswers(
   if (text.trim()) {
     STREAM_ORDER.forEach((s) => {
       const hits = KEYWORDS[s].filter((k) => text.includes(k)).length;
-      if (hits) scores[s] += Math.min(12, hits * 6);
+      if (hits) matched[s] += Math.min(14, hits * 7);
     });
   }
 
+  const anyMatch = STREAM_ORDER.some((s) => matched[s]! > 0);
+
   STREAM_ORDER.forEach((s) => {
+    if (anyMatch && matched[s]! === 0) {
+      // Only the streams that match their interest go up. Everything else is
+      // pulled back so a business-minded student never sees Science next to Commerce.
+      scores[s] = Math.round(Math.min(scores[s]!, 55) * 0.6);
+    } else {
+      scores[s] = scores[s]! + matched[s]!;
+    }
     scores[s] = Math.max(0, Math.min(100, scores[s]!));
   });
 
@@ -339,10 +354,13 @@ export function scoreAnswers(
 
 
 const STORAGE_KEY = "careernexa.result";
+const HISTORY_KEY = "careernexa.history";
 
 export function saveResult(result: AssessmentResult) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+    const history = loadHistory();
+    localStorage.setItem(HISTORY_KEY, JSON.stringify([result, ...history].slice(0, 20)));
   } catch {
     /* ignore */
   }
@@ -354,5 +372,33 @@ export function loadResult(): AssessmentResult | null {
     return raw ? (JSON.parse(raw) as AssessmentResult) : null;
   } catch {
     return null;
+  }
+}
+
+/** Every assessment the student has ever taken, newest first. */
+export function loadHistory(): AssessmentResult[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    const list = raw ? (JSON.parse(raw) as AssessmentResult[]) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export function makeActive(result: AssessmentResult) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function deleteFromHistory(createdAt: string) {
+  try {
+    const list = loadHistory().filter((r) => r.createdAt !== createdAt);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+  } catch {
+    /* ignore */
   }
 }
