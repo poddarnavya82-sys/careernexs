@@ -65,6 +65,7 @@ export const Route = createFileRoute("/api/chat")({
           signal: request.signal,
         });
 
+        console.log("[api/chat] upstream", upstream.status, !!upstream.body);
         if (!upstream.ok || !upstream.body) {
           const text = await upstream.text().catch(() => "");
           let message = "Something went wrong while reaching Nexa.";
