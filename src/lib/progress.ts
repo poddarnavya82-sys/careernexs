@@ -10,7 +10,14 @@ const STREAK_KEY = "careernexa.streak";
 const CHECK_KEY = "careernexa.checklist";
 
 export function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  return localDateKey(new Date());
+}
+
+function localDateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 function read<T>(key: string, fallback: T): T {
@@ -48,10 +55,10 @@ export function checkIn(note: string): StreakState {
 export function currentStreak(days: string[]): number {
   const set = new Set(days);
   const cursor = new Date();
-  if (!set.has(cursor.toISOString().slice(0, 10))) cursor.setDate(cursor.getDate() - 1);
+  if (!set.has(localDateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
   let n = 0;
   for (;;) {
-    const key = cursor.toISOString().slice(0, 10);
+    const key = localDateKey(cursor);
     if (!set.has(key)) break;
     n += 1;
     cursor.setDate(cursor.getDate() - 1);
@@ -80,7 +87,7 @@ export function recentDays(days: string[], span = 28) {
   for (let i = span - 1; i >= 0; i--) {
     const d = new Date();
     d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
+    const key = localDateKey(d);
     out.push({ date: key, done: set.has(key) });
   }
   return out;
