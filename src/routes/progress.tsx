@@ -46,7 +46,7 @@ export const Route = createFileRoute("/progress")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: ProgressPage;
+  component: ProgressPage,
 });
 
 function ProgressPage() {
@@ -145,17 +145,16 @@ function ProgressPage() {
 
         <div className="mt-4 flex flex-wrap gap-2">
           {STREAM_ORDER.map((k) => (
-            <button
+            <Button
               key={k}
+              type="button"
+              size="sm"
+              variant={stream === k ? "default" : "outline"}
               onClick={() => setStream(k)}
-              className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
-                stream === k
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-muted-foreground hover:text-foreground"
-              }`}
+              className="rounded-full"
             >
               {STREAMS[k].emoji} {STREAMS[k].name.split(",")[0]}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -179,9 +178,11 @@ function ProgressPage() {
                   const isDone = !!checks[id];
                   return (
                     <li key={id}>
-                      <button
+                      <Button
+                        type="button"
+                        variant="ghost"
                         onClick={() => setChecks({ ...toggleStep(id) })}
-                        className="flex w-full items-start gap-2 rounded-xl px-2 py-2 text-left text-sm transition-colors hover:bg-secondary/60"
+                        className="h-auto w-full justify-start whitespace-normal rounded-xl px-2 py-2 text-left text-sm font-normal"
                       >
                         {isDone ? (
                           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -191,7 +192,7 @@ function ProgressPage() {
                         <span className={isDone ? "text-muted-foreground line-through" : ""}>
                           {s}
                         </span>
-                      </button>
+                      </Button>
                     </li>
                   );
                 })}

@@ -6,6 +6,7 @@ const links = [
   { to: "/assessment", label: "Assessment" },
   { to: "/results", label: "My Report" },
   { to: "/roadmap", label: "Roadmap" },
+  { to: "/progress", label: "My Progress" },
   { to: "/resources", label: "Resources" },
   { to: "/chat", label: "Nexa AI" },
   { to: "/relax", label: "Calm Zone" },

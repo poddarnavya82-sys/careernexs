@@ -27,7 +27,7 @@ export const Route = createFileRoute("/chat")({
   component: Chat,
 });
 
-type Mode = "mentor" | "listen" | "agent";
+type Mode = "mentor" | "listen" | "agent" | "coach";
 
 const MODES: { key: Mode; label: string; hint: string; opener: string }[] = [
   {
@@ -51,6 +51,13 @@ const MODES: { key: Mode; label: string; hint: string; opener: string }[] = [
     opener:
       "Tell me your goal (e.g. *crack NEET 2028* or *become a UI designer in 1 year*) and I'll build you a timetable, milestones and free resources.",
   },
+  {
+    key: "coach",
+    label: "7-day coach",
+    hint: "Choose one weekly goal and turn it into daily steps",
+    opener:
+      "Let's make this week count. What is the **one goal** you want to complete in the next 7 days?",
+  },
 ];
 
 const SUGGESTIONS: Record<Mode, string[]> = {
@@ -69,6 +76,11 @@ const SUGGESTIONS: Record<Mode, string[]> = {
     "Build me a 6-month plan to start a small business",
     "Make a weekly timetable for CA Foundation",
     "Plan my Class 11 studies with 3 hours a day",
+  ],
+  coach: [
+    "I want to finish two Maths chapters this week",
+    "Help me validate my small business idea in 7 days",
+    "I want to study consistently for one hour every day",
   ],
 };
 
@@ -104,7 +116,8 @@ function Chat() {
   const switchMode = (m: Mode) => {
     setMode(m);
     setError(null);
-    setMessages([{ role: "assistant", content: MODES.find((x) => x.key === m)!.opener }]);
+    const selected = MODES.find((x) => x.key === m);
+    setMessages([{ role: "assistant", content: selected?.opener ?? MODES[0]?.opener ?? "Hi!" }]);
   };
 
   const send = async (preset?: string) => {
@@ -149,38 +162,40 @@ function Chat() {
     <main className="mx-auto flex max-w-3xl flex-col px-4 py-8">
       <h1 className="text-3xl font-bold sm:text-4xl">Nexa</h1>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-        <Lock className="size-3.5" /> Private by design — your chat is never shown to anyone.
+        <Lock className="size-3.5" /> Private by design — CareerNexa does not save your chat history.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
         {MODES.map((m) => (
-          <button
+          <Button
             key={m.key}
+            type="button"
+            size="sm"
+            variant={mode === m.key ? "default" : "outline"}
             onClick={() => switchMode(m.key)}
-            className={`rounded-full border px-4 py-2 text-sm transition-colors ${
-              mode === m.key
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border text-muted-foreground hover:text-foreground"
-            }`}
+            className="rounded-full"
           >
             {m.label}
-          </button>
+          </Button>
         ))}
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
-        {MODES.find((m) => m.key === mode)!.hint}
+        {MODES.find((m) => m.key === mode)?.hint}
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {SUGGESTIONS[mode].map((s) => (
-          <button
+          <Button
             key={s}
+            type="button"
+            size="sm"
+            variant="outline"
             onClick={() => void send(s)}
             disabled={loading}
-            className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground disabled:opacity-50"
+            className="h-auto whitespace-normal rounded-full py-1.5 text-left text-xs text-muted-foreground"
           >
             {s}
-          </button>
+          </Button>
         ))}
       </div>
 
