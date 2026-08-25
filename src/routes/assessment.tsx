@@ -83,7 +83,6 @@ function Assessment() {
       : [];
   const pageComplete = pageQuestions.every((q) => answers[q.id] !== undefined);
 
-
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
       <Progress value={progress} className="h-2" />
@@ -169,7 +168,6 @@ function Assessment() {
       )}
 
       {step >= 2 && step <= pages + 1 && (
-
         <div className="mt-6 grid gap-4">
           {pageQuestions.map((q) => (
             <div key={q.id} className="glass-card rounded-2xl p-5">

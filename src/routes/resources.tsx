@@ -22,12 +22,36 @@ export const Route = createFileRoute("/resources")({
 });
 
 const UNIVERSAL = [
-  { name: "NPTEL & SWAYAM", url: "https://swayam.gov.in", note: "Free IIT/IISc courses with certificates." },
-  { name: "NCERT textbooks", url: "https://ncert.nic.in/textbook.php", note: "Free official PDFs, all classes." },
-  { name: "Khan Academy (Hindi too)", url: "https://www.khanacademy.org", note: "Maths, science, and test prep." },
-  { name: "Skill India Digital", url: "https://www.skillindiadigital.gov.in", note: "Government skill certifications." },
-  { name: "National Scholarship Portal", url: "https://scholarships.gov.in", note: "Every central scholarship in one place." },
-  { name: "Buddy4Study", url: "https://www.buddy4study.com", note: "Private + state scholarships for students." },
+  {
+    name: "NPTEL & SWAYAM",
+    url: "https://swayam.gov.in",
+    note: "Free IIT/IISc courses with certificates.",
+  },
+  {
+    name: "NCERT textbooks",
+    url: "https://ncert.nic.in/textbook.php",
+    note: "Free official PDFs, all classes.",
+  },
+  {
+    name: "Khan Academy (Hindi too)",
+    url: "https://www.khanacademy.org",
+    note: "Maths, science, and test prep.",
+  },
+  {
+    name: "Skill India Digital",
+    url: "https://www.skillindiadigital.gov.in",
+    note: "Government skill certifications.",
+  },
+  {
+    name: "National Scholarship Portal",
+    url: "https://scholarships.gov.in",
+    note: "Every central scholarship in one place.",
+  },
+  {
+    name: "Buddy4Study",
+    url: "https://www.buddy4study.com",
+    note: "Private + state scholarships for students.",
+  },
 ];
 
 function Resources() {

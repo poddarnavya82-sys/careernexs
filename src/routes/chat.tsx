@@ -178,7 +178,8 @@ function Chat() {
     <main className="mx-auto flex max-w-3xl flex-col px-4 py-8">
       <h1 className="text-3xl font-bold sm:text-4xl">Nexa</h1>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-        <Lock className="size-3.5" /> Private by design — CareerNexa does not save your chat history.
+        <Lock className="size-3.5" /> Private by design — CareerNexa does not save your chat
+        history.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -214,7 +215,6 @@ function Chat() {
           </Button>
         ))}
       </div>
-
 
       <div className="glass-card mt-5 flex min-h-[55vh] flex-col gap-4 rounded-3xl p-4 sm:p-6">
         {messages.map((m, i) => (
