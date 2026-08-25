@@ -12,7 +12,10 @@ export const Route = createFileRoute("/relax")({
           "Breathing exercise, grounding steps, affirmations and a colour-tap game to relax a student mind under pressure.",
       },
       { property: "og:title", content: "Calm Zone — reset your mind" },
-      { property: "og:description", content: "Breathe, ground yourself, and let the pressure drop." },
+      {
+        property: "og:description",
+        content: "Breathe, ground yourself, and let the pressure drop.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -73,7 +76,9 @@ function Breathing() {
           <span className="font-display text-3xl">{running ? left : "🌿"}</span>
         </div>
       </div>
-      <p className="text-muted-foreground">{running ? p.label : "Three rounds is enough to settle a racing mind."}</p>
+      <p className="text-muted-foreground">
+        {running ? p.label : "Three rounds is enough to settle a racing mind."}
+      </p>
       <Button
         className="rounded-full"
         onClick={() => {
@@ -92,10 +97,7 @@ const COLORS = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "primary"
 
 function ColourTap() {
   const [popped, setPopped] = useState<number[]>([]);
-  const cells = useMemo(
-    () => Array.from({ length: 24 }, (_, i) => COLORS[i % COLORS.length]),
-    [],
-  );
+  const cells = useMemo(() => Array.from({ length: 24 }, (_, i) => COLORS[i % COLORS.length]), []);
 
   return (
     <div className="glass-card rounded-3xl p-6">
@@ -138,9 +140,7 @@ function Relax() {
 
         <div className="glass-card grid content-center gap-5 rounded-3xl p-8 text-center">
           <h2 className="text-xl font-semibold">A thought for you</h2>
-          <p className="font-display text-2xl leading-snug text-gradient">
-            {AFFIRMATIONS[affirm]}
-          </p>
+          <p className="font-display text-2xl leading-snug text-gradient">{AFFIRMATIONS[affirm]}</p>
           <Button
             variant="secondary"
             className="mx-auto rounded-full"

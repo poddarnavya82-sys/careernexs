@@ -16,6 +16,36 @@ const SYSTEM: Record<Mode, string> = {
 
 const MODES: Mode[] = ["mentor", "listen", "agent", "coach"];
 
+/** Student-facing message per gateway status. Never echoes the upstream body. */
+function friendlyMessage(status: number, retryAfterSeconds: number | null): string {
+  if (status === 429) {
+    return retryAfterSeconds
+      ? `Nexa is busy right now. Please try again in about ${retryAfterSeconds} seconds.`
+      : "Too many messages right now. Please wait a moment and try again.";
+  }
+  if (status === 402) {
+    return "AI credits are exhausted. The app owner needs to top up Lovable AI credits.";
+  }
+  if (status === 401) {
+    return "Nexa is not configured correctly yet. Please contact the app owner.";
+  }
+  if (status === 403) {
+    return "AI access is blocked for this workspace right now.";
+  }
+  if (status === 400) {
+    return "Nexa could not read that message. Please rephrase it and send again.";
+  }
+  return "Nexa had a problem answering just now. Please try again in a moment.";
+}
+
+function parseRetryAfter(value: string | null): number | null {
+  if (!value) return null;
+  const seconds = Number(value);
+  return Number.isFinite(seconds) && seconds > 0 ? Math.min(Math.ceil(seconds), 60) : null;
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
@@ -55,49 +85,61 @@ export const Route = createFileRoute("/api/chat")({
             ? `\n\nStudent profile from their CareerNexa assessment:\n${body.profile}`
             : "");
 
-        const upstream = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Lovable-API-Key": apiKey,
-            "X-Lovable-AIG-SDK": "fetch",
-          },
-          body: JSON.stringify({
-            model: "openai/gpt-5.6-sol",
-            stream: true,
-            store: false,
-            input: [
-              { role: "system", content: [{ type: "input_text", text: system }] },
-              ...messages.map((m) => ({
-                role: m.role,
-                content: [
-                  {
-                    type: m.role === "assistant" ? "output_text" : "input_text",
-                    text: m.content,
-                  },
-                ],
-              })),
-            ],
-          }),
+        const payload = JSON.stringify({
+          model: "openai/gpt-5.6-sol",
+          stream: true,
+          store: false,
+          input: [
+            { role: "system", content: [{ type: "input_text", text: system }] },
+            ...messages.map((m) => ({
+              role: m.role,
+              content: [
+                {
+                  type: m.role === "assistant" ? "output_text" : "input_text",
+                  text: m.content,
+                },
+              ],
+            })),
+          ],
         });
 
+        const callGateway = () =>
+          fetch("https://ai.gateway.lovable.dev/v1/responses", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Lovable-API-Key": apiKey,
+              "X-Lovable-AIG-SDK": "fetch",
+            },
+            body: payload,
+          });
+
+        // Only 429 and 5xx are retryable, and only once with bounded backoff.
+        let upstream = await callGateway();
+        if (!upstream.ok && (upstream.status === 429 || upstream.status >= 500)) {
+          const retryAfter = parseRetryAfter(upstream.headers.get("retry-after"));
+          const detail = await upstream.text().catch(() => "");
+          console.error(`AI gateway ${upstream.status}, retrying once: ${detail.slice(0, 300)}`);
+          await sleep(Math.min((retryAfter ?? 2) * 1000, 15_000));
+          upstream = await callGateway();
+        }
+
         if (!upstream.ok || !upstream.body) {
-          const text = await upstream.text().catch(() => "");
-          let message = "Something went wrong while reaching Nexa.";
-          if (upstream.status === 429)
-            message = "Too many messages right now. Please wait a moment and try again.";
-          else if (upstream.status === 402)
-            message = "AI credits are exhausted. The app owner needs to top up Lovable AI credits.";
-          else if (upstream.status === 401)
-            message = "Nexa is not configured correctly yet. Please contact the app owner.";
-          else if (upstream.status === 403) message = "AI access is blocked for this workspace.";
-          else message = `AI error (${upstream.status}): ${text.slice(0, 200)}`;
-          return new Response(message, { status: upstream.status || 500 });
+          const detail = await upstream.text().catch(() => "");
+          // Technical detail stays server-side only.
+          console.error(`AI gateway failed (${upstream.status}): ${detail.slice(0, 500)}`);
+          const retryAfter = parseRetryAfter(upstream.headers.get("retry-after"));
+          return new Response(friendlyMessage(upstream.status, retryAfter), {
+            status: upstream.status || 500,
+            ...(retryAfter ? { headers: { "retry-after": String(retryAfter) } } : {}),
+          });
         }
 
         const decoder = new TextDecoder();
         const encoder = new TextEncoder();
         let buffer = "";
+        let sawText = false;
+        let reasoning = "";
 
         const stream = upstream.body.pipeThrough(
           new TransformStream<Uint8Array, Uint8Array>({
@@ -107,24 +149,36 @@ export const Route = createFileRoute("/api/chat")({
               buffer = lines.pop() ?? "";
               for (const line of lines) {
                 if (!line.startsWith("data:")) continue;
-                const payload = line.slice(5).trim();
-                if (!payload || payload === "[DONE]") continue;
+                const payloadLine = line.slice(5).trim();
+                if (!payloadLine || payloadLine === "[DONE]") continue;
                 try {
-                  const evt = JSON.parse(payload) as { type?: string; delta?: string };
+                  const evt = JSON.parse(payloadLine) as { type?: string; delta?: string };
                   if (evt.type === "response.output_text.delta" && evt.delta) {
+                    sawText = true;
                     controller.enqueue(encoder.encode(evt.delta));
+                  } else if (evt.type === "response.reasoning_summary_text.delta" && evt.delta) {
+                    reasoning += evt.delta;
                   }
                 } catch {
                   /* ignore partial frames */
                 }
               }
             },
+            flush(controller) {
+              // A completed response can carry reasoning but no answer text.
+              if (!sawText) {
+                const fallback = reasoning.trim()
+                  ? reasoning.trim()
+                  : "I'm here — could you say that once more?";
+                controller.enqueue(encoder.encode(fallback));
+              }
+            },
           }),
         );
 
         const headers = new Headers({
-            "content-type": "text/plain; charset=utf-8",
-            "cache-control": "no-cache",
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-cache",
         });
         upstream.headers.forEach((value, name) => {
           if (name.toLowerCase().startsWith("x-lovable-aig-")) headers.set(name, value);

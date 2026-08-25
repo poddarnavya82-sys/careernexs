@@ -27,7 +27,10 @@ export const Route = createFileRoute("/parents")({
 
 type Lang = "en" | "hi";
 
-const GUIDE: Record<Lang, { title: string; intro: string; sections: { h: string; p: string[] }[] }> = {
+const GUIDE: Record<
+  Lang,
+  { title: string; intro: string; sections: { h: string; p: string[] }[] }
+> = {
   en: {
     title: "A guide for parents",
     intro:

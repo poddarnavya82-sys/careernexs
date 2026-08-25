@@ -2,12 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Download, Printer, Map, BookOpen, MessageCircleHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  STREAMS,
-  STREAM_ORDER,
-  loadResult,
-  type AssessmentResult,
-} from "@/lib/assessment";
+import { STREAMS, STREAM_ORDER, loadResult, type AssessmentResult } from "@/lib/assessment";
 import { buildReportHtml, downloadHtml, printHtml } from "@/lib/report";
 
 export const Route = createFileRoute("/results")({

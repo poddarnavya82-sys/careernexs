@@ -99,6 +99,7 @@ function Chat() {
   const [error, setError] = useState<string | null>(null);
   const [profile, setProfile] = useState<string | undefined>();
   const endRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     const r = loadResult();
@@ -109,11 +110,17 @@ function Chat() {
     }
   }, []);
 
+  // Stop any in-flight stream when the student leaves the page.
+  useEffect(() => () => abortRef.current?.abort(), []);
+
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
   const switchMode = (m: Mode) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setLoading(false);
     setMode(m);
     setError(null);
     const selected = MODES.find((x) => x.key === m);
@@ -128,11 +135,15 @@ function Chat() {
     setInput("");
     setLoading(true);
     setError(null);
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next.filter((m) => m.content), mode, profile }),
+        signal: controller.signal,
       });
       if (!res.ok || !res.body) {
         setError((await res.text()) || "Could not reach Nexa. Please try again.");
@@ -149,11 +160,16 @@ function Chat() {
         setMessages([...next, { role: "assistant", content: acc }]);
       }
       if (!acc.trim()) {
-        setMessages([...next, { role: "assistant", content: "I'm here — could you say that once more?" }]);
+        setMessages([
+          ...next,
+          { role: "assistant", content: "I'm here — could you say that once more?" },
+        ]);
       }
-    } catch {
+    } catch (err) {
+      if ((err as Error)?.name === "AbortError") return;
       setError("Could not reach Nexa. Please check your connection and try again.");
     } finally {
+      if (abortRef.current === controller) abortRef.current = null;
       setLoading(false);
     }
   };
@@ -162,7 +178,8 @@ function Chat() {
     <main className="mx-auto flex max-w-3xl flex-col px-4 py-8">
       <h1 className="text-3xl font-bold sm:text-4xl">Nexa</h1>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-        <Lock className="size-3.5" /> Private by design — CareerNexa does not save your chat history.
+        <Lock className="size-3.5" /> Private by design — CareerNexa does not save your chat
+        history.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -198,7 +215,6 @@ function Chat() {
           </Button>
         ))}
       </div>
-
 
       <div className="glass-card mt-5 flex min-h-[55vh] flex-col gap-4 rounded-3xl p-4 sm:p-6">
         {messages.map((m, i) => (
