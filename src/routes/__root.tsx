@@ -78,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CareerNexa — Find your stream, skill and dream" },
+      { title: "Career Nexus — Find your stream, skill and dream" },
       {
         name: "description",
         content:
-          "CareerNexa helps Indian students discover their stream, talent and career roadmap with a guided assessment, AI mentor and free resources.",
+          "Career Nexus helps Indian students discover their stream, talent and career roadmap with a guided assessment, AI mentor and free resources.",
       },
-      { name: "author", content: "CareerNexa" },
-      { property: "og:title", content: "CareerNexa — Find your stream, skill and dream" },
+      { name: "author", content: "Career Nexus" },
+      { property: "og:title", content: "Career Nexus — Find your stream, skill and dream" },
       {
         property: "og:description",
         content: "Assessment, AI mentor, roadmaps and free resources for Indian students.",

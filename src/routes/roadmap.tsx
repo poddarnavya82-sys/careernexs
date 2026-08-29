@@ -8,13 +8,13 @@ import { downloadHtml } from "@/lib/report";
 export const Route = createFileRoute("/roadmap")({
   head: () => ({
     meta: [
-      { title: "Your career roadmap | CareerNexa" },
+      { title: "Your career roadmap | Career Nexus" },
       {
         name: "description",
         content:
           "A phase-by-phase roadmap from Class 9 to your first job for every stream: science, medicine, commerce, creative, humanities and skilled trades.",
       },
-      { property: "og:title", content: "Your career roadmap | CareerNexa" },
+      { property: "og:title", content: "Your career roadmap | Career Nexus" },
       { property: "og:description", content: "Class-wise steps, exams, skills and milestones." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,11 +37,11 @@ function Roadmap() {
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>Roadmap — ${stream.name}</title>
 <style>body{font-family:Georgia,serif;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.65;color:#13251a}
 h1{color:#14532d}h2{color:#166534;margin-top:28px}</style></head><body>
-<h1>CareerNexa Roadmap — ${stream.name}</h1><p><em>${stream.tagline}</em></p>
+<h1>Career Nexus Roadmap — ${stream.name}</h1><p><em>${stream.tagline}</em></p>
 ${stream.roadmap.map((p) => `<h2>${p.phase}</h2><ul>${p.steps.map((s) => `<li>${s}</li>`).join("")}</ul>`).join("")}
 <h2>Careers</h2><ul>${stream.careers.map((c) => `<li>${c}</li>`).join("")}</ul>
 </body></html>`;
-    downloadHtml(`CareerNexa-Roadmap-${stream.key}.html`, html);
+    downloadHtml(`CareerNexus-Roadmap-${stream.key}.html`, html);
   };
 
   return (
