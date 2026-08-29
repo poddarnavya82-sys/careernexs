@@ -9,13 +9,13 @@ import { STREAMS, loadResult } from "@/lib/assessment";
 export const Route = createFileRoute("/chat")({
   head: () => ({
     meta: [
-      { title: "Nexa — your private AI career mentor | Career Nexs" },
+      { title: "Nexs — your private AI career mentor | Career Nexs" },
       {
         name: "description",
         content:
-          "Talk to Nexa: a career mentor, a confidential listener for your worries, or an AI agent that builds your study plan.",
+          "Talk to Nexs: a career mentor, a confidential listener for your worries, or an AI agent that builds your study plan.",
       },
-      { property: "og:title", content: "Nexa — your private AI career mentor" },
+      { property: "og:title", content: "Nexs — your private AI career mentor" },
       {
         property: "og:description",
         content: "Career guidance, emotional support and AI-built study plans for students.",
@@ -35,7 +35,7 @@ const MODES: { key: Mode; label: string; hint: string; opener: string }[] = [
     label: "Career mentor",
     hint: "Streams, exams, colleges, careers",
     opener:
-      "Hi, I'm **Nexa**. Ask me anything about streams, exams, colleges or careers — in English, हिंदी or Hinglish. What's on your mind?",
+      "Hi, I'm **Nexs**. Ask me anything about streams, exams, colleges or careers — in English, हिंदी or Hinglish. What's on your mind?",
   },
   {
     key: "listen",
@@ -146,7 +146,7 @@ function Chat() {
         signal: controller.signal,
       });
       if (!res.ok || !res.body) {
-        setError((await res.text()) || "Could not reach Nexa. Please try again.");
+        setError((await res.text()) || "Could not reach Nexs. Please try again.");
         return;
       }
       const reader = res.body.getReader();
@@ -167,7 +167,7 @@ function Chat() {
       }
     } catch (err) {
       if ((err as Error)?.name === "AbortError") return;
-      setError("Could not reach Nexa. Please check your connection and try again.");
+      setError("Could not reach Nexs. Please check your connection and try again.");
     } finally {
       if (abortRef.current === controller) abortRef.current = null;
       setLoading(false);
@@ -176,7 +176,7 @@ function Chat() {
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col px-4 py-8">
-      <h1 className="text-3xl font-bold sm:text-4xl">Nexa</h1>
+      <h1 className="text-3xl font-bold sm:text-4xl">Nexs</h1>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
         <Lock className="size-3.5" /> Private by design — Career Nexs does not save your chat
         history.
@@ -233,7 +233,7 @@ function Chat() {
         ))}
         {loading && (
           <div className="self-start rounded-2xl bg-secondary px-4 py-3 text-sm text-muted-foreground">
-            <Loader2 className="inline size-4 animate-spin" /> Nexa is thinking…
+            <Loader2 className="inline size-4 animate-spin" /> Nexs is thinking…
           </div>
         )}
         {error && (

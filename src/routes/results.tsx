@@ -161,7 +161,7 @@ function Results() {
         </Button>
         <Button asChild variant="secondary" className="rounded-full">
           <Link to="/chat">
-            <MessageCircleHeart className="mr-1.5 size-4" /> Ask Nexa about this
+            <MessageCircleHeart className="mr-1.5 size-4" /> Ask Nexs about this
           </Link>
         </Button>
         <Button asChild variant="ghost" className="rounded-full">

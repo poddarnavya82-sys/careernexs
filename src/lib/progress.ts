@@ -6,8 +6,8 @@ export interface StreakState {
   notes: Record<string, string>;
 }
 
-const STREAK_KEY = "careernexa.streak";
-const CHECK_KEY = "careernexa.checklist";
+const STREAK_KEY = "careernexs.streak";
+const CHECK_KEY = "careernexs.checklist";
 
 export function today(): string {
   return localDateKey(new Date());

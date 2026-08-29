@@ -991,8 +991,8 @@ export function scoreAnswers(
   return { scores, top: ranked[0]!, second: ranked[1]! };
 }
 
-const STORAGE_KEY = "careernexa.result";
-const HISTORY_KEY = "careernexa.history";
+const STORAGE_KEY = "careernexs.result";
+const HISTORY_KEY = "careernexs.history";
 
 export function saveResult(result: AssessmentResult) {
   try {

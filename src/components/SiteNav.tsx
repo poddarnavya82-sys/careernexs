@@ -8,7 +8,7 @@ const links = [
   { to: "/roadmap", label: "Roadmap" },
   { to: "/progress", label: "My Progress" },
   { to: "/resources", label: "Resources" },
-  { to: "/chat", label: "Nexa AI" },
+  { to: "/chat", label: "Nexs AI" },
   { to: "/relax", label: "Calm Zone" },
   { to: "/parents", label: "Parents" },
 ] as const;
