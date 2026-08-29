@@ -84,9 +84,9 @@ function Home() {
             Nobody asked you <span className="text-gradient">what you love.</span> We will.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Career Nexus helps you observe yourself, name your interests, and turn them into a stream,
-            a skill and a dream — with a step-by-step roadmap, free courses and a confidential AI
-            mentor who listens without judging.
+            Career Nexus helps you observe yourself, name your interests, and turn them into a
+            stream, a skill and a dream — with a step-by-step roadmap, free courses and a
+            confidential AI mentor who listens without judging.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full text-base">
