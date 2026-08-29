@@ -31,13 +31,13 @@ import {
 export const Route = createFileRoute("/progress")({
   head: () => ({
     meta: [
-      { title: "My progress — streak & checklist | Career Nexus" },
+      { title: "My progress — streak & checklist | Career Nexs" },
       {
         name: "description",
         content:
           "Check in daily, keep your study streak alive, tick off your roadmap step by step and revisit every career report you have taken.",
       },
-      { property: "og:title", content: "My progress — streak & checklist | Career Nexus" },
+      { property: "og:title", content: "My progress — streak & checklist | Career Nexs" },
       {
         property: "og:description",
         content: "Daily check-ins, a tickable roadmap and all your saved career reports.",
@@ -255,7 +255,7 @@ function ProgressPage() {
                   size="sm"
                   variant="secondary"
                   className="rounded-full"
-                  onClick={() => downloadHtml(`CareerNexus-${r.name}.html`, buildReportHtml(r))}
+                  onClick={() => downloadHtml(`CareerNexs-${r.name}.html`, buildReportHtml(r))}
                 >
                   <Download className="size-4" />
                 </Button>

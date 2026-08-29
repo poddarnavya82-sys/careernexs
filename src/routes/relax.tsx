@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/relax")({
   head: () => ({
     meta: [
-      { title: "Calm Zone — reset your mind | Career Nexus" },
+      { title: "Calm Zone — reset your mind | Career Nexs" },
       {
         name: "description",
         content:

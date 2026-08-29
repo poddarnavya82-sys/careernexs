@@ -15,13 +15,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Career Nexus — Discover your stream, talent and dream" },
+      { title: "Career Nexs — Discover your stream, talent and dream" },
       {
         name: "description",
         content:
           "A guided self-discovery assessment, AI mentor, personal roadmap, free courses and a bilingual parent guide for Indian students in Class 9-12 and beyond.",
       },
-      { property: "og:title", content: "Career Nexus — Discover your stream, talent and dream" },
+      { property: "og:title", content: "Career Nexs — Discover your stream, talent and dream" },
       {
         property: "og:description",
         content: "Assessment, AI mentor, roadmaps and free resources for Indian students.",
@@ -84,7 +84,7 @@ function Home() {
             Nobody asked you <span className="text-gradient">what you love.</span> We will.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Career Nexus helps you observe yourself, name your interests, and turn them into a
+            Career Nexs helps you observe yourself, name your interests, and turn them into a
             stream, a skill and a dream — with a step-by-step roadmap, free courses and a
             confidential AI mentor who listens without judging.
           </p>
