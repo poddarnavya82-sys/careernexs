@@ -48,7 +48,7 @@ const features = [
   },
   {
     icon: MessageCircleHeart,
-    title: "Nexa, your private AI friend",
+    title: "Nexs, your private AI friend",
     body: "Career mentor, silent listener, or planning agent. Nothing you say is judged.",
     to: "/chat",
   },
@@ -95,7 +95,7 @@ function Home() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary" className="rounded-full text-base">
-              <Link to="/chat">Talk to Nexa</Link>
+              <Link to="/chat">Talk to Nexs</Link>
             </Button>
           </div>
           <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
