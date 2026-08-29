@@ -101,6 +101,9 @@ function Home() {
           <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
             <Download className="size-3.5" /> Free · No login · Your report downloads to your phone
           </p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Designed &amp; developed by <strong className="text-foreground">Navya Poddar</strong>
+          </p>
         </div>
 
         <div className="relative">
