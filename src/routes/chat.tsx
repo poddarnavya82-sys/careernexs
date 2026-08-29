@@ -9,7 +9,7 @@ import { STREAMS, loadResult } from "@/lib/assessment";
 export const Route = createFileRoute("/chat")({
   head: () => ({
     meta: [
-      { title: "Nexa — your private AI career mentor | Career Nexus" },
+      { title: "Nexa — your private AI career mentor | Career Nexs" },
       {
         name: "description",
         content:
@@ -178,7 +178,7 @@ function Chat() {
     <main className="mx-auto flex max-w-3xl flex-col px-4 py-8">
       <h1 className="text-3xl font-bold sm:text-4xl">Nexa</h1>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-        <Lock className="size-3.5" /> Private by design — Career Nexus does not save your chat
+        <Lock className="size-3.5" /> Private by design — Career Nexs does not save your chat
         history.
       </p>
 

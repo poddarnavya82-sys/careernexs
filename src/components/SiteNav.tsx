@@ -70,7 +70,7 @@ export function SiteNav() {
 export function SiteFooter() {
   return (
     <footer className="no-print mt-24 border-t border-border/60 py-10 text-center text-sm text-muted-foreground">
-      <p>Career Nexus — built in India, for every student who was never asked what they love.</p>
+      <p>Career Nexs — built in India, for every student who was never asked what they love.</p>
       <p className="mt-2">
         Designed &amp; developed by <strong className="text-foreground">Navya Poddar</strong>
       </p>

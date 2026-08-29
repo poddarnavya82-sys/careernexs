@@ -7,13 +7,13 @@ import { downloadHtml, printHtml } from "@/lib/report";
 export const Route = createFileRoute("/parents")({
   head: () => ({
     meta: [
-      { title: "Parent guide (English & हिन्दी) | Career Nexus" },
+      { title: "Parent guide (English & हिन्दी) | Career Nexs" },
       {
         name: "description",
         content:
           "A bilingual guide for Indian parents: how to support your child's stream and career choice without pressure. Free to read and download.",
       },
-      { property: "og:title", content: "Parent guide (English & हिन्दी) | Career Nexus" },
+      { property: "og:title", content: "Parent guide (English & हिन्दी) | Career Nexs" },
       {
         property: "og:description",
         content: "How to support your child's career choice without pressure.",
@@ -123,12 +123,12 @@ const GUIDE: Record<
 
 function guideHtml(lang: Lang) {
   const g = GUIDE[lang];
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${g.title} — Career Nexus</title>
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${g.title} — Career Nexs</title>
 <style>body{font-family:Georgia,serif;max-width:780px;margin:40px auto;padding:0 24px;line-height:1.7;color:#13251a}
 h1{color:#14532d}h2{color:#166534;margin-top:28px}</style></head><body>
 <h1>${g.title}</h1><p><em>${g.intro}</em></p>
 ${g.sections.map((s) => `<h2>${s.h}</h2><ul>${s.p.map((x) => `<li>${x}</li>`).join("")}</ul>`).join("")}
-<p><small>Career Nexus — support, not pressure.</small></p></body></html>`;
+<p><small>Career Nexs — support, not pressure.</small></p></body></html>`;
 }
 
 function Parents() {
@@ -174,7 +174,7 @@ function Parents() {
       <div className="no-print mt-8 flex flex-wrap gap-3">
         <Button
           className="rounded-full"
-          onClick={() => downloadHtml(`CareerNexus-Parent-Guide-${lang}.html`, guideHtml(lang))}
+          onClick={() => downloadHtml(`CareerNexs-Parent-Guide-${lang}.html`, guideHtml(lang))}
         >
           <Download className="mr-1.5 size-4" /> Download guide
         </Button>
