@@ -11,13 +11,13 @@ import { QUESTIONS, INTERESTS, scoreAnswers, saveResult } from "@/lib/assessment
 export const Route = createFileRoute("/assessment")({
   head: () => ({
     meta: [
-      { title: "Self-discovery assessment | CareerNexa" },
+      { title: "Self-discovery assessment | Career Nexus" },
       {
         name: "description",
         content:
           "Answer 24 honest questions about what you love and how you think, and get your best-fit stream, careers and roadmap.",
       },
-      { property: "og:title", content: "Self-discovery assessment | CareerNexa" },
+      { property: "og:title", content: "Self-discovery assessment | Career Nexus" },
       {
         property: "og:description",
         content: "Find your stream and talent in six minutes.",

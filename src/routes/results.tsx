@@ -8,13 +8,13 @@ import { buildReportHtml, downloadHtml, printHtml } from "@/lib/report";
 export const Route = createFileRoute("/results")({
   head: () => ({
     meta: [
-      { title: "My career report | CareerNexa" },
+      { title: "My career report | Career Nexus" },
       {
         name: "description",
         content:
           "Your personal interest map, best-fit stream, strengths, careers and a downloadable career report.",
       },
-      { property: "og:title", content: "My career report | CareerNexa" },
+      { property: "og:title", content: "My career report | Career Nexus" },
       { property: "og:description", content: "Your best-fit stream, strengths and careers." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -65,7 +65,7 @@ function Results() {
       <div className="no-print mt-6 flex flex-wrap gap-3">
         <Button
           className="rounded-full"
-          onClick={() => downloadHtml(`CareerNexa-${result.name}.html`, html)}
+          onClick={() => downloadHtml(`CareerNexus-${result.name}.html`, html)}
         >
           <Download className="mr-1.5 size-4" /> Download report
         </Button>

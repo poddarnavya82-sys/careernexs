@@ -6,13 +6,13 @@ import { STREAMS, STREAM_ORDER, loadResult, type StreamKey } from "@/lib/assessm
 export const Route = createFileRoute("/resources")({
   head: () => ({
     meta: [
-      { title: "Free & paid courses for Indian students | CareerNexa" },
+      { title: "Free & paid courses for Indian students | Career Nexus" },
       {
         name: "description",
         content:
           "Curated free resources — NPTEL, SWAYAM, NCERT, Skill India, freeCodeCamp, Khan Academy — plus worthwhile paid courses for every career path.",
       },
-      { property: "og:title", content: "Free & paid courses for Indian students | CareerNexa" },
+      { property: "og:title", content: "Free & paid courses for Indian students | Career Nexus" },
       { property: "og:description", content: "Curated learning resources for every stream." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
