@@ -24,7 +24,7 @@ export function SiteNav() {
             <Sprout className="size-5" />
           </span>
           <span className="font-display text-lg font-semibold tracking-tight">
-            Career<span className="text-primary">Nexus</span>
+            Career<span className="text-primary">Nexs</span>
           </span>
         </Link>
 
