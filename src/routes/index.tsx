@@ -96,11 +96,14 @@ function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full text-base">
-              <Link to="/assessment">
-                Start my assessment <ArrowRight className="ml-1 size-4" />
+              <Link to="/choose">
+                Choose stream or career <ArrowRight className="ml-1 size-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary" className="rounded-full text-base">
+              <Link to="/career">Career finder</Link>
+            </Button>
+            <Button asChild size="lg" variant="ghost" className="rounded-full text-base">
               <Link to="/chat">Talk to Nexs</Link>
             </Button>
           </div>
