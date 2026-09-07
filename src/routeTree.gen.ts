@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssessmentRouteImport } from './routes/assessment'
+import { Route as CareerRouteImport } from './routes/career'
 import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ChooseRouteImport } from './routes/choose'
 import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as RelaxRouteImport } from './routes/relax'
@@ -30,9 +32,19 @@ const AssessmentRoute = AssessmentRouteImport.update({
   path: '/assessment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CareerRoute = CareerRouteImport.update({
+  id: '/career',
+  path: '/career',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChooseRoute = ChooseRouteImport.update({
+  id: '/choose',
+  path: '/choose',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParentsRoute = ParentsRouteImport.update({
@@ -74,7 +86,9 @@ const ApiChatRoute = ApiChatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
+  '/career': typeof CareerRoute
   '/chat': typeof ChatRoute
+  '/choose': typeof ChooseRoute
   '/parents': typeof ParentsRoute
   '/progress': typeof ProgressRoute
   '/relax': typeof RelaxRoute
@@ -86,7 +100,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
+  '/career': typeof CareerRoute
   '/chat': typeof ChatRoute
+  '/choose': typeof ChooseRoute
   '/parents': typeof ParentsRoute
   '/progress': typeof ProgressRoute
   '/relax': typeof RelaxRoute
@@ -99,7 +115,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
+  '/career': typeof CareerRoute
   '/chat': typeof ChatRoute
+  '/choose': typeof ChooseRoute
   '/parents': typeof ParentsRoute
   '/progress': typeof ProgressRoute
   '/relax': typeof RelaxRoute
@@ -113,7 +131,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/assessment'
+    | '/career'
     | '/chat'
+    | '/choose'
     | '/parents'
     | '/progress'
     | '/relax'
@@ -125,7 +145,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/assessment'
+    | '/career'
     | '/chat'
+    | '/choose'
     | '/parents'
     | '/progress'
     | '/relax'
@@ -137,7 +159,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/assessment'
+    | '/career'
     | '/chat'
+    | '/choose'
     | '/parents'
     | '/progress'
     | '/relax'
@@ -150,7 +174,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssessmentRoute: typeof AssessmentRoute
+  CareerRoute: typeof CareerRoute
   ChatRoute: typeof ChatRoute
+  ChooseRoute: typeof ChooseRoute
   ParentsRoute: typeof ParentsRoute
   ProgressRoute: typeof ProgressRoute
   RelaxRoute: typeof RelaxRoute
@@ -176,11 +202,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssessmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/career': {
+      id: '/career'
+      path: '/career'
+      fullPath: '/career'
+      preLoaderRoute: typeof CareerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chat': {
       id: '/chat'
       path: '/chat'
       fullPath: '/chat'
       preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/choose': {
+      id: '/choose'
+      path: '/choose'
+      fullPath: '/choose'
+      preLoaderRoute: typeof ChooseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parents': {
@@ -238,7 +278,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AssessmentRoute: AssessmentRoute,
+  CareerRoute: CareerRoute,
   ChatRoute: ChatRoute,
+  ChooseRoute: ChooseRoute,
   ParentsRoute: ParentsRoute,
   ProgressRoute: ProgressRoute,
   RelaxRoute: RelaxRoute,
