@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ChooseRouteImport } from './routes/choose'
 import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as RelaxRouteImport } from './routes/relax'
@@ -33,6 +34,11 @@ const AssessmentRoute = AssessmentRouteImport.update({
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChooseRoute = ChooseRouteImport.update({
+  id: '/choose',
+  path: '/choose',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParentsRoute = ParentsRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
   '/chat': typeof ChatRoute
+  '/choose': typeof ChooseRoute
   '/parents': typeof ParentsRoute
   '/progress': typeof ProgressRoute
   '/relax': typeof RelaxRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
   '/chat': typeof ChatRoute
+  '/choose': typeof ChooseRoute
   '/parents': typeof ParentsRoute
   '/progress': typeof ProgressRoute
   '/relax': typeof RelaxRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRoute
   '/chat': typeof ChatRoute
+  '/choose': typeof ChooseRoute
   '/parents': typeof ParentsRoute
   '/progress': typeof ProgressRoute
   '/relax': typeof RelaxRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/assessment'
     | '/chat'
+    | '/choose'
     | '/parents'
     | '/progress'
     | '/relax'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/assessment'
     | '/chat'
+    | '/choose'
     | '/parents'
     | '/progress'
     | '/relax'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/assessment'
     | '/chat'
+    | '/choose'
     | '/parents'
     | '/progress'
     | '/relax'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssessmentRoute: typeof AssessmentRoute
   ChatRoute: typeof ChatRoute
+  ChooseRoute: typeof ChooseRoute
   ParentsRoute: typeof ParentsRoute
   ProgressRoute: typeof ProgressRoute
   RelaxRoute: typeof RelaxRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/chat'
       fullPath: '/chat'
       preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/choose': {
+      id: '/choose'
+      path: '/choose'
+      fullPath: '/choose'
+      preLoaderRoute: typeof ChooseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parents': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AssessmentRoute: AssessmentRoute,
   ChatRoute: ChatRoute,
+  ChooseRoute: ChooseRoute,
   ParentsRoute: ParentsRoute,
   ProgressRoute: ProgressRoute,
   RelaxRoute: RelaxRoute,
