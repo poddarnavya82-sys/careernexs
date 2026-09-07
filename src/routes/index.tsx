@@ -36,9 +36,15 @@ export const Route = createFileRoute("/")({
 const features = [
   {
     icon: Compass,
-    title: "Self-observation assessment",
-    body: "24 honest questions plus your own words. No right answers — only your truth.",
+    title: "Stream finder (Class 8–12)",
+    body: "24 honest questions plus your own words, and you get the stream and subjects to pick.",
     to: "/assessment",
+  },
+  {
+    icon: ArrowRight,
+    title: "Career finder",
+    body: "A separate section for the career itself — Law, IAS, Doctor, Software, CA, Design, Defence.",
+    to: "/career",
   },
   {
     icon: Map,

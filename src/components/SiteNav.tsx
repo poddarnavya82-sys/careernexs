@@ -3,7 +3,9 @@ import { useState } from "react";
 import { Menu, X, Sprout } from "lucide-react";
 
 const links = [
-  { to: "/assessment", label: "Assessment" },
+  { to: "/choose", label: "Start here" },
+  { to: "/assessment", label: "Stream finder" },
+  { to: "/career", label: "Career finder" },
   { to: "/results", label: "My Report" },
   { to: "/roadmap", label: "Roadmap" },
   { to: "/progress", label: "My Progress" },
