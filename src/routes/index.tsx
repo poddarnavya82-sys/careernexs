@@ -9,7 +9,7 @@ import {
   Download,
   ArrowRight,
 } from "lucide-react";
-import heroImg from "@/assets/hero.jpg";
+import heroImg from "@/assets/hero-nexus.jpg";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -81,55 +81,48 @@ const features = [
 function Home() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary">
-            <Sparkles className="size-3.5" /> Made in India for Class 9 → college
-          </span>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-            Nobody asked you <span className="text-gradient">what you love.</span> We will.
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Career Nexs helps you observe yourself, name your interests, and turn them into a
-            stream, a skill and a dream — with a step-by-step roadmap, free courses and a
-            confidential AI mentor who listens without judging.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="rounded-full text-base">
-              <Link to="/choose">
-                Choose stream or career <ArrowRight className="ml-1 size-4" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="secondary" className="rounded-full text-base">
-              <Link to="/career">Career finder</Link>
-            </Button>
-            <Button asChild size="lg" variant="ghost" className="rounded-full text-base">
-              <Link to="/chat">Talk to Nexs</Link>
-            </Button>
-          </div>
-          <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-            <Download className="size-3.5" /> Free · No login · Your report downloads to your phone
-          </p>
-          <p className="mt-2 text-xs text-muted-foreground">
-            Designed &amp; developed by <strong className="text-foreground">Navya Poddar</strong>
-          </p>
-        </div>
-
-        <div className="relative">
-          <div className="animate-float overflow-hidden rounded-3xl border border-border/70 shadow-glow">
-            <img
-              src={heroImg}
-              alt="An Indian student standing at a crossroads of science, medicine, art, business and sports paths"
-              width={1408}
-              height={1104}
-              className="h-full w-full object-cover"
-            />
+      <section className="hero-scene relative min-h-[76svh] overflow-hidden border-b border-border">
+        <img
+          src={heroImg}
+          alt="An Indian student choosing between paths in law, civil services, science, technology, design and entrepreneurship"
+          width={1408}
+          height={1104}
+          fetchPriority="high"
+          className="absolute inset-0 size-full object-cover object-center"
+        />
+        <div className="hero-scrim absolute inset-0" />
+        <div className="relative mx-auto flex min-h-[76svh] max-w-7xl items-end px-4 pb-12 pt-24 sm:pb-16 lg:items-center lg:pb-10">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 border border-primary/50 bg-background/70 px-3 py-1.5 text-xs font-bold uppercase text-primary backdrop-blur-md">
+              <Sparkles className="size-3.5" /> Built in India · Class 8 to career
+            </span>
+            <h1 className="mt-5 text-4xl uppercase leading-[1.05] sm:text-6xl lg:text-7xl">
+              Ask sharper questions. <span className="text-gradient">Build a bolder future.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
+              Discover the stream, skills and career path that fit how you think — then turn them
+              into a clear roadmap with expert resources and a private AI mentor.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="text-base">
+                <Link to="/choose">
+                  Find my direction <ArrowRight className="ml-1 size-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="secondary" className="text-base">
+                <Link to="/chat">Talk to Nexs</Link>
+              </Button>
+            </div>
+            <p className="mt-4 flex items-center gap-2 text-xs text-foreground/65">
+              <Download className="size-3.5" /> Free · No login · Download your personal report
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10">
-        <h2 className="text-2xl font-semibold sm:text-3xl">Everything in one place</h2>
+      <section className="mx-auto max-w-7xl px-4 py-16">
+        <p className="text-xs font-bold uppercase text-primary">Your command centre</p>
+        <h2 className="mt-2 text-2xl uppercase sm:text-3xl">Everything in one place</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           Confusion usually comes from missing information, not missing talent.
         </p>
@@ -138,10 +131,10 @@ function Home() {
             <Link
               key={f.title}
               to={f.to}
-              className="glass-card group rounded-2xl p-5 transition-transform hover:-translate-y-1"
+              className="glass-card group p-5 transition-transform hover:-translate-y-1"
             >
               <span className="grid size-11 place-items-center rounded-xl bg-primary/15 text-primary">
-                <f.icon className="size-5" />
+                <f.icon className="size-5" strokeWidth={2.4} />
               </span>
               <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
               <p className="mt-1.5 text-sm text-muted-foreground">{f.body}</p>
@@ -153,9 +146,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="glass-card rounded-3xl p-6 sm:p-10">
-          <h2 className="text-2xl font-semibold sm:text-3xl">How it works</h2>
+      <section className="mx-auto max-w-7xl px-4 py-14">
+        <div className="glass-card p-6 sm:p-10">
+          <p className="text-xs font-bold uppercase text-primary">The process</p>
+          <h2 className="mt-2 text-2xl uppercase sm:text-3xl">How it works</h2>
           <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ["Observe yourself", "Answer 24 questions about what genuinely pulls you."],
@@ -170,7 +164,7 @@ function Home() {
               </li>
             ))}
           </ol>
-          <Button asChild size="lg" className="mt-8 rounded-full">
+          <Button asChild size="lg" className="mt-8">
             <Link to="/assessment">Begin — it takes 6 minutes</Link>
           </Button>
         </div>
