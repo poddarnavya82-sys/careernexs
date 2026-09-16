@@ -81,7 +81,7 @@ const features = [
 function Home() {
   return (
     <main>
-      <section className="hero-scene relative min-h-[76svh] overflow-hidden border-b border-border">
+      <section className="hero-scene relative min-h-[calc(100svh-4rem)] overflow-hidden border-b border-border lg:min-h-[76svh]">
         <img
           src={heroImg}
           alt="An Indian student choosing between paths in law, civil services, science, technology, design and entrepreneurship"
@@ -91,29 +91,29 @@ function Home() {
           className="absolute inset-0 size-full object-cover object-center"
         />
         <div className="hero-scrim absolute inset-0" />
-        <div className="relative mx-auto flex min-h-[76svh] max-w-7xl items-end px-4 pb-12 pt-24 sm:pb-16 lg:items-center lg:pb-10">
+        <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-end px-4 pb-7 pt-10 sm:pb-16 lg:min-h-[76svh] lg:items-center lg:pb-10 lg:pt-24">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 border border-primary/50 bg-background/70 px-3 py-1.5 text-xs font-bold uppercase text-primary backdrop-blur-md">
               <Sparkles className="size-3.5" /> Built in India · Class 8 to career
             </span>
-            <h1 className="mt-5 text-4xl uppercase leading-[1.05] sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 text-3xl uppercase leading-[1.05] sm:mt-5 sm:text-6xl lg:text-7xl">
               Ask sharper questions. <span className="text-gradient">Build a bolder future.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/80 sm:mt-5 sm:text-lg">
               Discover the stream, skills and career path that fit how you think — then turn them
               into a clear roadmap with expert resources and a private AI mentor.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="text-base">
+            <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
+              <Button asChild size="lg" className="text-sm sm:text-base">
                 <Link to="/choose">
                   Find my direction <ArrowRight className="ml-1 size-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="secondary" className="text-base">
+              <Button asChild size="lg" variant="secondary" className="text-sm sm:text-base">
                 <Link to="/chat">Talk to Nexs</Link>
               </Button>
             </div>
-            <p className="mt-4 flex items-center gap-2 text-xs text-foreground/65">
+            <p className="mt-3 flex items-center gap-2 text-[0.6875rem] text-foreground/65 sm:mt-4 sm:text-xs">
               <Download className="size-3.5" /> Free · No login · Download your personal report
             </p>
           </div>
