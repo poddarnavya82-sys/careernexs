@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Career Nexs design system — obsidian, electric violet and acid green.
+ * Career Nexs design system — cosmic obsidian, electric violet and acid green.
  * All colors are oklch semantic tokens. Never hardcode colors in components.
  */
 
@@ -51,14 +51,14 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-display: "Archivo Black", system-ui, sans-serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Work Sans", system-ui, sans-serif;
   --shadow-glow: 0 18px 48px -18px oklch(0.9 0.25 125 / 0.48);
   --shadow-soft: 0 24px 56px -30px oklch(0.02 0.02 285 / 0.95);
 }
 
 :root {
-  --radius: 0.35rem;
+  --radius: 0.875rem;
   --background: oklch(0.09 0.015 285);
   --foreground: oklch(0.97 0.01 285);
   --card: oklch(0.135 0.035 285);
@@ -104,9 +104,11 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    background-image: linear-gradient(oklch(0.61 0.27 295 / 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(0.61 0.27 295 / 0.045) 1px, transparent 1px);
-    background-size: 72px 72px;
+    background-image: radial-gradient(circle at 12% 18%, oklch(0.9 0.25 125 / 0.2) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 76% 32%, oklch(0.72 0.2 295 / 0.22) 0 1px, transparent 1.5px),
+      linear-gradient(oklch(0.61 0.27 295 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.61 0.27 295 / 0.035) 1px, transparent 1px);
+    background-size: 83px 97px, 131px 109px, 72px 72px, 72px 72px;
     background-attachment: fixed;
   }
 
@@ -115,19 +117,102 @@
   h3 {
     font-family: var(--font-display);
     letter-spacing: 0;
+    font-weight: 400;
   }
 }
 
 @utility glass-card {
-  background: linear-gradient(145deg, oklch(0.18 0.07 287 / 0.82), oklch(0.11 0.025 285 / 0.94));
+  background: linear-gradient(145deg, oklch(0.18 0.07 287 / 0.88), oklch(0.11 0.025 285 / 0.96));
   border: 1px solid var(--color-border);
-  border-radius: var(--radius) !important;
+  border-radius: 1.125rem !important;
   backdrop-filter: blur(14px);
   box-shadow: var(--shadow-soft);
 }
 
 .glass-card:hover {
   border-color: color-mix(in oklab, var(--color-accent) 65%, var(--color-border));
+  box-shadow: var(--shadow-soft), 0 0 0 1px oklch(0.9 0.25 125 / 0.08), 0 0 32px oklch(0.61 0.27 295 / 0.12);
+}
+
+.celestial-field::before,
+.celestial-field::after,
+.celestial-section::before,
+.celestial-section::after {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  color: var(--color-primary);
+  pointer-events: none;
+  content: "✦";
+  filter: drop-shadow(0 0 8px currentColor);
+  animation: celestial-twinkle 3.8s ease-in-out infinite;
+}
+
+.celestial-field::before {
+  top: 15%;
+  left: 7%;
+  font-size: 0.75rem;
+}
+
+.celestial-field::after {
+  top: 28%;
+  right: 8%;
+  color: var(--color-accent);
+  content: "◆";
+  font-size: 0.55rem;
+  animation-delay: -1.8s;
+}
+
+.celestial-section {
+  position: relative;
+}
+
+.celestial-section::before {
+  top: 2rem;
+  right: 6%;
+  color: var(--color-accent);
+}
+
+.celestial-section::after {
+  bottom: 2rem;
+  left: 3%;
+  content: "◇";
+  font-size: 0.9rem;
+  animation-delay: -2.4s;
+}
+
+.celestial-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.celestial-card::after {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.9rem;
+  color: color-mix(in oklab, var(--color-primary) 55%, transparent);
+  content: "✧";
+  font-size: 0.8rem;
+  pointer-events: none;
+  transition: transform 300ms ease, color 300ms ease;
+}
+
+.celestial-card:hover::after {
+  color: var(--color-primary);
+  transform: rotate(45deg) scale(1.2);
+}
+
+.bento-grid > :first-child,
+.bento-grid > :nth-child(4) {
+  grid-column: span 4 / span 4;
+}
+
+@media (max-width: 1023px) {
+  .bento-grid > :first-child,
+  .bento-grid > :nth-child(4) {
+    grid-column: auto;
+  }
 }
 
 @utility text-gradient {
@@ -159,6 +244,18 @@
   }
   50% {
     transform: translateY(-12px);
+  }
+}
+
+@keyframes celestial-twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(45deg);
   }
 }
 

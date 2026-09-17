@@ -81,7 +81,7 @@ const features = [
 function Home() {
   return (
     <main>
-      <section className="hero-scene relative min-h-[calc(100svh-4rem)] overflow-hidden border-b border-border lg:min-h-[76svh]">
+      <section className="hero-scene celestial-field relative min-h-[calc(100svh-4rem)] overflow-hidden border-b border-border lg:min-h-[76svh]">
         <img
           src={heroImg}
           alt="An Indian student choosing between paths in law, civil services, science, technology, design and entrepreneurship"
@@ -93,7 +93,7 @@ function Home() {
         <div className="hero-scrim absolute inset-0" />
         <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-end px-4 pb-7 pt-10 sm:pb-16 lg:min-h-[76svh] lg:items-center lg:pb-10 lg:pt-24">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 border border-primary/50 bg-background/70 px-3 py-1.5 text-xs font-bold uppercase text-primary backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-primary/50 bg-background/70 px-3 py-1.5 text-xs font-bold uppercase text-primary backdrop-blur-md">
               <Sparkles className="size-3.5" /> Built in India · Class 8 to career
             </span>
             <h1 className="mt-4 text-3xl uppercase leading-[1.05] sm:mt-5 sm:text-6xl lg:text-7xl">
@@ -120,18 +120,18 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16">
+      <section className="celestial-section mx-auto max-w-7xl px-4 py-16">
         <p className="text-xs font-bold uppercase text-primary">Your command centre</p>
         <h2 className="mt-2 text-2xl uppercase sm:text-3xl">Everything in one place</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           Confusion usually comes from missing information, not missing talent.
         </p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="bento-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {features.map((f) => (
             <Link
               key={f.title}
               to={f.to}
-              className="glass-card group p-5 transition-transform hover:-translate-y-1"
+              className="glass-card celestial-card group p-5 transition-transform hover:-translate-y-1 lg:col-span-2"
             >
               <span className="grid size-11 place-items-center rounded-xl bg-primary/15 text-primary">
                 <f.icon className="size-5" strokeWidth={2.4} />
@@ -146,8 +146,8 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14">
-        <div className="glass-card p-6 sm:p-10">
+      <section className="celestial-section mx-auto max-w-7xl px-4 py-14">
+        <div className="glass-card celestial-card p-6 sm:p-10">
           <p className="text-xs font-bold uppercase text-primary">The process</p>
           <h2 className="mt-2 text-2xl uppercase sm:text-3xl">How it works</h2>
           <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

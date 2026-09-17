@@ -35,7 +35,7 @@ export function SiteNav() {
             <Link
               key={l.to}
               to={l.to}
-              className="rounded px-2.5 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground [&.active]:bg-secondary [&.active]:text-primary"
+              className="rounded-lg px-2.5 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground [&.active]:bg-secondary [&.active]:text-primary"
             >
               {l.label}
             </Link>
@@ -60,7 +60,7 @@ export function SiteNav() {
               key={l.to}
               to={l.to}
               onClick={() => setOpen(false)}
-              className="rounded px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground [&.active]:bg-secondary [&.active]:text-primary"
+              className="rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground [&.active]:bg-secondary [&.active]:text-primary"
             >
               {l.label}
             </Link>
