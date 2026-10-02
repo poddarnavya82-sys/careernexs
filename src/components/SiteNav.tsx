@@ -15,6 +15,7 @@ const links = [
   { to: "/chat", label: "Nexs AI" },
   { to: "/relax", label: "Calm Zone" },
   { to: "/parents", label: "Parents" },
+  { to: "/founder", label: "Founder" },
 ] as const;
 
 export function SiteNav() {
@@ -78,7 +79,10 @@ export function SiteFooter() {
       <p className="font-display text-sm uppercase text-foreground">Career <span className="text-primary">Nexs</span></p>
       <p className="mt-2">Built in India, for every student who was never asked what they love.</p>
       <p className="mt-2">
-        Designed &amp; developed by <strong className="text-foreground">Navya Poddar</strong>
+        Designed &amp; developed by{" "}
+        <Link to="/founder" className="font-semibold text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">
+          Navya Poddar · Founder
+        </Link>
       </p>
       <p className="mt-2">
         Feeling low? Tele-MANAS <strong className="text-foreground">14416</strong> · KIRAN{" "}

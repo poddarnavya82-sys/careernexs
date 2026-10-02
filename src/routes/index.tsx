@@ -8,6 +8,7 @@ import {
   HeartHandshake,
   Download,
   ArrowRight,
+  UserRound,
 } from "lucide-react";
 import heroImg from "@/assets/hero-nexus.jpg";
 import { Button } from "@/components/ui/button";
@@ -143,6 +144,29 @@ function Home() {
               </span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="border-y border-border/60 bg-card/30">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="flex items-start gap-5 sm:gap-7">
+            <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-accent/50 bg-secondary text-primary sm:size-20">
+              <UserRound className="size-8 sm:size-9" strokeWidth={1.6} />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase text-primary">Meet the founder</p>
+              <h2 className="mt-2 text-2xl uppercase sm:text-3xl">Navya Poddar</h2>
+              <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
+                Founder, designer and developer of Career Nexs—building a more thoughtful way for
+                people to explore their next steps.
+              </p>
+            </div>
+          </div>
+          <Button asChild size="lg" variant="outline" className="w-full sm:w-fit">
+            <Link to="/founder">
+              View founder profile <ArrowRight />
+            </Link>
+          </Button>
         </div>
       </section>
 
