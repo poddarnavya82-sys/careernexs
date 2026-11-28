@@ -37,6 +37,7 @@ export const Route = createFileRoute("/career")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  staticData: { sitemap: true },
   component: CareerFinder,
 });
 

@@ -46,6 +46,7 @@ export const Route = createFileRoute("/progress")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  staticData: { sitemap: false },
   component: ProgressPage,
 });
 

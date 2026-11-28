@@ -20,6 +20,7 @@ export const Route = createFileRoute("/roadmap")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  staticData: { sitemap: true },
   component: Roadmap,
 });
 

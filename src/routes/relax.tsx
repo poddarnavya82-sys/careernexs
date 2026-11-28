@@ -20,6 +20,7 @@ export const Route = createFileRoute("/relax")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  staticData: { sitemap: true },
   component: Relax,
 });
 
