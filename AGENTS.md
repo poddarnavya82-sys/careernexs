@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the root document and native controls in dark mode, independent of operating-system theme, so the app's cosmic theme stays consistent on desktop and mobile.
+- Generate sitemap.xml from explicit TanStack route inclusion metadata so public pages are discoverable while personal and API routes stay out.
