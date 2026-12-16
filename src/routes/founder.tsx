@@ -28,9 +28,11 @@ export const Route = createFileRoute("/founder")({
         content:
           "The story and work of Navya Poddar, founder, designer and developer of Career Nexs.",
       },
+      { property: "og:url", content: "https://careernexs.lovable.app/founder" },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://careernexs.lovable.app/founder" }],
   }),
   staticData: { sitemap: true },
   component: Founder,

@@ -15,14 +15,16 @@ export const Route = createFileRoute("/chat")({
         content:
           "Talk to Nexs: a career mentor, a confidential listener for your worries, or an AI agent that builds your study plan.",
       },
-      { property: "og:title", content: "Nexs — your private AI career mentor" },
+      { property: "og:title", content: "Nexs — your private AI career mentor | Career Nexs" },
       {
         property: "og:description",
         content: "Career guidance, emotional support and AI-built study plans for students.",
       },
+      { property: "og:url", content: "https://careernexs.lovable.app/chat" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://careernexs.lovable.app/chat" }],
   }),
   staticData: { sitemap: true },
   component: Chat,

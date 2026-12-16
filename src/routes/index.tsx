@@ -16,19 +16,48 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Career Nexs — Discover your stream, talent and dream" },
+      { title: "Career Nexs — Student Stream & Career Guidance in India" },
       {
         name: "description",
         content:
-          "A guided self-discovery assessment, AI mentor, personal roadmap, free courses and a bilingual parent guide for Indian students in Class 9-12 and beyond.",
+          "Career Nexs (CareerNexs) helps Indian students explore Class 8–12 streams, interests, career paths, study roadmaps and free learning resources.",
       },
-      { property: "og:title", content: "Career Nexs — Discover your stream, talent and dream" },
+      { property: "og:title", content: "Career Nexs — Student Stream & Career Guidance in India" },
       {
         property: "og:description",
-        content: "Assessment, AI mentor, roadmaps and free resources for Indian students.",
+        content: "Explore streams, careers, roadmaps and free resources with Career Nexs.",
       },
+      { property: "og:url", content: "https://careernexs.lovable.app/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://careernexs.lovable.app/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://careernexs.lovable.app/#website",
+              url: "https://careernexs.lovable.app/",
+              name: "Career Nexs",
+              alternateName: "CareerNexs",
+              inLanguage: "en-IN",
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://careernexs.lovable.app/#organization",
+              url: "https://careernexs.lovable.app/",
+              name: "Career Nexs",
+              alternateName: "CareerNexs",
+              logo: "https://careernexs.lovable.app/favicon.png",
+              founder: { "@type": "Person", name: "Navya Poddar" },
+            },
+          ],
+        }),
+      },
     ],
   }),
   staticData: { sitemap: true },

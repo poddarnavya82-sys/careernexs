@@ -11,3 +11,4 @@
 
 - Keep the root document and native controls in dark mode, independent of operating-system theme, so the app's cosmic theme stays consistent on desktop and mobile.
 - Generate sitemap.xml from explicit TanStack route inclusion metadata so public pages are discoverable while personal and API routes stay out.
+- Keep site identity structured data on the homepage and self-referencing canonical URLs on public pages; keep personal result and progress pages out of search indexes.

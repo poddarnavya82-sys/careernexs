@@ -17,6 +17,7 @@ export const Route = createFileRoute("/results")({
       { property: "og:title", content: "My career report | Career Nexs" },
       { property: "og:description", content: "Your best-fit stream, strengths and careers." },
       { property: "og:type", content: "website" },
+      { name: "robots", content: "noindex, follow" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

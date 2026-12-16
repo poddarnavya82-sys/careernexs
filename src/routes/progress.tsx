@@ -43,6 +43,7 @@ export const Route = createFileRoute("/progress")({
         content: "Daily check-ins, a tickable roadmap and all your saved career reports.",
       },
       { property: "og:type", content: "website" },
+      { name: "robots", content: "noindex, follow" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

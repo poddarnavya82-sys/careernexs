@@ -11,14 +11,16 @@ export const Route = createFileRoute("/relax")({
         content:
           "Breathing exercise, grounding steps, affirmations and a colour-tap game to relax a student mind under pressure.",
       },
-      { property: "og:title", content: "Calm Zone — reset your mind" },
+      { property: "og:title", content: "Calm Zone — reset your mind | Career Nexs" },
       {
         property: "og:description",
         content: "Breathe, ground yourself, and let the pressure drop.",
       },
+      { property: "og:url", content: "https://careernexs.lovable.app/relax" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://careernexs.lovable.app/relax" }],
   }),
   staticData: { sitemap: true },
   component: Relax,
