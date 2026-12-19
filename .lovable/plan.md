@@ -1,14 +1,14 @@
-# Career Nexs: brighter design and security
+# Career Nexs security hardening
 
 ## Goal
-Make the site feel colorful and welcoming to students while fixing verified security issues and clearly reporting anything that remains unverified. No promise can make a website impossible to hack.
+Fix verified app-level security problems, test the protections, and clearly list anything that cannot be confirmed. No website can be guaranteed impossible to hack.
 
 ## Plan
-1. Check the current app, Cloud access rules, public chat, report generation, secrets exposure, response protections and production dependencies; mark anything I cannot verify.
-2. Fix the three confirmed scan warnings: prevent callers from rewriting Nexs Talk's trusted instructions or impersonating its replies, and safely display text in career reports so it cannot run as code.
-3. Test those protections with forged chat roles and crafted report text. Address other confirmed issues only when the fix preserves the existing student experience; do not add a sign-in gate without approval.
-4. Change colors only: use a light, calm base with several lively accents, keeping the existing layout, wording, options and actions.
-5. Recheck the app and security scans; report each issue as fixed, open or NOT VERIFIED, and explain what you control versus what Lovable and Google control, including what a custom domain or Play Store listing does not transfer.
+1. Review the current app's student-data handling, chat endpoint, report generation, access controls, secrets, response protections and dependencies. Separate verified results from NOT VERIFIED items.
+2. Fix the three current scan warnings: keep Nexs Talk instructions server-controlled, prevent forged chatbot messages from steering replies, and stop career-report text from running as code.
+3. Check other security gaps that can be fixed without changing the app's hosting, adding student data, or forcing sign-in. Use existing services where possible; do not add paid services or a sign-in gate without approval.
+4. Add focused security tests, run the project checks, and repeat the security scans. Report remaining risks in a short Hinglish table.
+5. Explain what stays under your control versus Lovable's, and what GitHub, a custom domain and Google Play do—and do not—transfer. Recommend migration only if you later choose full independence.
 
 ## Technical details
-No database or access-model change is assumed. If per-user limits require sign-in or additional student data, stop and ask before making that change. Verify fixes with focused security tests, typecheck/build results and desktop/mobile preview checks.
+No hosting/backend migration, paid service, or database change is assumed. If a security fix requires a new sign-in flow, collecting more student data, or extra cost, pause for approval. Report platform-level controls as NOT VERIFIED when they cannot be independently checked.
